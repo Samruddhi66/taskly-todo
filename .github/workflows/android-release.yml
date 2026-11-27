@@ -21,6 +21,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Generate the launcher icon from the logo
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow numpy
+          python3 android/make_icons.py
+
       - name: Copy the web app into the APK assets
         run: |
           mkdir -p android/app/src/main/assets/www
@@ -43,7 +48,7 @@ jobs:
           tag_name: v1.0.0
           name: Taskly 1.0 (Android APK)
           body: |
-            Installable Android app for Taskly.
+            Installable Android app for Taskly, with the Taskly logo as its app icon.
 
             - Download **Taskly.apk** below and open it on your phone (allow installs from this source when asked).
             - Web version: https://samruddhi66.github.io/taskly-todo/
