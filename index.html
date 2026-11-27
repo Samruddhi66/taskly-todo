@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta name="description" content="Taskly — a simple todo list that greets you by name." />
+    <title>Taskly — My Todos</title>
+    <link rel="icon" href="logo.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="logo.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <!-- First launch: ask the name -->
+      <section class="card login" id="loginScreen" hidden>
+        <img class="logo-lg" src="logo.svg" alt="Taskly logo" width="88" height="88" />
+        <h1>Taskly</h1>
+        <p class="muted">Your day, one task at a time.</p>
+
+        <form id="loginForm" autocomplete="off">
+          <label for="nameInput">What should I call you?</label>
+          <input
+            id="nameInput"
+            name="name"
+            type="text"
+            placeholder="e.g. Samruddhi"
+            maxlength="24"
+            required
+          />
+          <button class="btn" type="submit">Start</button>
+        </form>
+      </section>
+
+      <!-- The app -->
+      <section class="card app" id="appScreen" hidden>
+        <header class="topbar">
+          <img class="logo-sm" src="logo.svg" alt="" width="44" height="44" />
+          <div class="hello">
+            <p class="greet" id="greeting">Hi there</p>
+            <p class="muted small" id="today"></p>
+          </div>
+          <button class="ghost" id="changeName" type="button" title="Change name">Change</button>
+        </header>
+
+        <form id="addForm" class="add" autocomplete="off">
+          <input
+            id="taskInput"
+            type="text"
+            placeholder="Add a task…"
+            maxlength="120"
+            aria-label="New task"
+          />
+          <button class="btn add-btn" type="submit" aria-label="Add task">+</button>
+        </form>
+
+        <div class="progress">
+          <span id="count">0 of 0 done</span>
+          <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+        </div>
+
+        <ul class="list" id="list"></ul>
+
+        <p class="empty" id="empty">
+          Nothing here yet. Add your first task above 👆
+        </p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
