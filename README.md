@@ -2,6 +2,8 @@
 
 **Live app: <https://samruddhi66.github.io/taskly-todo/>**
 
+**Download the Android APK: <https://github.com/Samruddhi66/taskly-todo/releases/latest/download/Taskly.apk>**
+
 A tiny, phone-friendly todo list. It asks for your name the first time you open it
 and then always greets you by that name.
 
@@ -11,7 +13,16 @@ and then always greets you by that name.
 - Shows the greeting "Hi, <your name>" every time you open it
 - Add a task, tap it (or its circle) to mark it done, delete it with ×
 - Tasks and your name are saved on the device, so they are still there next time
-- Works nicely on a phone — you can add it to your home screen from the browser menu
+- Works nicely on a phone — as a web page, or as the Android app
+
+## Install the Android app
+
+1. Tap the APK link above (or open **Releases** in this repo and download `Taskly.apk`)
+2. Open the downloaded file on your phone
+3. If Android asks, allow installing from this source, then tap **Install**
+
+The APK is built automatically from this repo by GitHub Actions (see
+`.github/workflows/android-release.yml`), so every push gets a fresh build.
 
 ## Files
 
@@ -21,7 +32,9 @@ and then always greets you by that name.
 | `styles.css` | Mobile-first styling |
 | `app.js` | Name login, add / done / delete, saving to local storage |
 | `logo.svg` | The app logo |
-| `.github/workflows/pages.yml` | Publishes the app to GitHub Pages on every push to `main` |
+| `android/` | Small Android (WebView) project that wraps the same web app |
+| `.github/workflows/pages.yml` | Publishes the web app to GitHub Pages on every push to `main` |
+| `.github/workflows/android-release.yml` | Builds `Taskly.apk` and attaches it to the `v1.0.0` release |
 
 ## Run it
 
