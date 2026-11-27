@@ -1,5 +1,7 @@
 # Taskly — a simple todo app
 
+**Live app: <https://samruddhi66.github.io/taskly-todo/>**
+
 A tiny, phone-friendly todo list. It asks for your name the first time you open it
 and then always greets you by that name.
 
@@ -19,6 +21,7 @@ and then always greets you by that name.
 | `styles.css` | Mobile-first styling |
 | `app.js` | Name login, add / done / delete, saving to local storage |
 | `logo.svg` | The app logo |
+| `.github/workflows/pages.yml` | Publishes the app to GitHub Pages on every push to `main` |
 
 ## Run it
 
