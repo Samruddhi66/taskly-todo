@@ -64,6 +64,27 @@
         <p class="empty" id="empty">
           Nothing here yet. Add your first task above 👆
         </p>
+
+        <!-- Focus timer + daily study history -->
+        <section class="focus" id="focus">
+          <div class="focus-top">
+            <p class="focus-title">Focus timer</p>
+            <p class="muted small" id="focusTodayTotal">Today 0m</p>
+          </div>
+
+          <div class="clock" id="clock" aria-live="off">00:00</div>
+
+          <div class="focus-actions">
+            <button class="btn focus-btn" id="focusToggle" type="button">Start</button>
+            <button class="ghost focus-done" id="focusDone" type="button">Save &amp; reset</button>
+          </div>
+
+          <p class="history-title">Study history</p>
+          <ul class="history-list" id="historyList"></ul>
+          <p class="empty small" id="historyEmpty">
+            No focus time yet. Tap Start and study 📚
+          </p>
+        </section>
       </section>
     </main>
 
