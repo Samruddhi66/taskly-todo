@@ -4,6 +4,7 @@
   var NAME_KEY = "taskly.name";
   var TASKS_KEY = "taskly.tasks";
   var FOCUS_KEY = "taskly.focus";
+  var THEME_KEY = "taskly.theme";
 
   var loginScreen = document.getElementById("loginScreen");
   var appScreen = document.getElementById("appScreen");
@@ -24,6 +25,8 @@
   var focusTodayTotal = document.getElementById("focusTodayTotal");
   var historyList = document.getElementById("historyList");
   var historyEmpty = document.getElementById("historyEmpty");
+  var themeButtons = document.querySelectorAll(".swatch");
+  var themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
   var tasks = [];
 
@@ -178,6 +181,51 @@
   changeName.addEventListener("click", function () {
     showLogin(name());
   });
+
+  /* ---------- Themes ---------- */
+
+  var THEMES = {
+    indigo: "#4f46e5",
+    midnight: "#0f1020",
+    ocean: "#0e7490",
+    sunset: "#ea580c",
+    forest: "#15803d"
+  };
+
+  function applyTheme(key) {
+    var chosen = THEMES[key] ? key : "indigo";
+    document.documentElement.setAttribute("data-theme", chosen);
+    if (themeColorMeta) themeColorMeta.setAttribute("content", THEMES[chosen]);
+
+    Array.prototype.forEach.call(themeButtons, function (button) {
+      button.setAttribute(
+        "aria-pressed",
+        button.getAttribute("data-theme") === chosen ? "true" : "false"
+      );
+    });
+  }
+
+  function readTheme() {
+    try {
+      return localStorage.getItem(THEME_KEY) || "indigo";
+    } catch (err) {
+      return "indigo";
+    }
+  }
+
+  Array.prototype.forEach.call(themeButtons, function (button) {
+    button.addEventListener("click", function () {
+      var key = button.getAttribute("data-theme");
+      applyTheme(key);
+      try {
+        localStorage.setItem(THEME_KEY, key);
+      } catch (err) {
+        /* storage blocked: theme still applies for this session */
+      }
+    });
+  });
+
+  applyTheme(readTheme());
 
   /* ---------- Focus timer + per-day study history ---------- */
 
