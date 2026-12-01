@@ -14,6 +14,7 @@ and then always greets you by that name.
 - Add a task, tap it (or its circle) to mark it done, delete it with ×
 - **Focus timer** — a clock that counts how long you study; Start / Pause / Save & reset
 - **Study history** — how much focus time you put in each day, kept day by day on the device
+- **5 themes** — Indigo, Midnight (dark), Ocean, Sunset and Forest; pick one with the colour dots and it stays chosen
 - Tasks and your name are saved on the device, so they are still there next time
 - Works nicely on a phone — as a web page, or as the Android app
 
@@ -31,8 +32,8 @@ The APK is built automatically from this repo by GitHub Actions (see
 | File | Purpose |
 | --- | --- |
 | `index.html` | The two screens: name login and the todo list |
-| `styles.css` | Mobile-first styling |
-| `app.js` | Name login, add / done / delete, focus timer, daily study history, saving to local storage |
+| `styles.css` | Mobile-first styling plus the 5 colour themes (all colours come from CSS variables) |
+| `app.js` | Name login, add / done / delete, themes, focus timer, daily study history, saving to local storage |
 | `logo.svg` | The app logo |
 | `android/` | Small Android (WebView) project that wraps the same web app |
 | `.github/workflows/pages.yml` | Publishes the web app to GitHub Pages on every push to `main` |
