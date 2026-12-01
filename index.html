@@ -8,6 +8,15 @@
     <title>Taskly — My Todos</title>
     <link rel="icon" href="logo.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="logo.svg" />
+    <script>
+      /* Put the saved theme on <html> before the page paints, so there is no flash. */
+      (function () {
+        try {
+          var saved = localStorage.getItem("taskly.theme");
+          if (saved) document.documentElement.setAttribute("data-theme", saved);
+        } catch (err) {}
+      })();
+    </script>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -42,6 +51,15 @@
           </div>
           <button class="ghost" id="changeName" type="button" title="Change name">Change</button>
         </header>
+
+        <div class="themes" id="themes" role="group" aria-label="Choose a theme">
+          <span class="themes-label">Theme</span>
+          <button class="swatch" type="button" data-theme="indigo" aria-label="Indigo theme" title="Indigo" aria-pressed="true"></button>
+          <button class="swatch" type="button" data-theme="midnight" aria-label="Midnight theme" title="Midnight" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-theme="ocean" aria-label="Ocean theme" title="Ocean" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-theme="sunset" aria-label="Sunset theme" title="Sunset" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-theme="forest" aria-label="Forest theme" title="Forest" aria-pressed="false"></button>
+        </div>
 
         <form id="addForm" class="add" autocomplete="off">
           <input
