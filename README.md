@@ -35,7 +35,8 @@ The APK is built automatically from this repo by GitHub Actions (see
 | --- | --- |
 | `index.html` | The two screens: name login and the todo list |
 | `styles.css` | Mobile-first styling plus the 5 colour themes (all colours come from CSS variables) |
-| `app.js` | Name login, add / done / delete, themes, focus timer, daily study history, study music, saving to local storage |
+| `app.js` | Name login, add / done / delete, themes, focus timer, daily study history, saving to local storage |
+| `music.js` | Study music player: Lo-fi, Rain, Waves and Deep focus sounds made with the Web Audio API |
 | `logo.svg` | The app logo |
 | `android/` | Small Android (WebView) project that wraps the same web app |
 | `.github/workflows/pages.yml` | Publishes the web app to GitHub Pages on every push to `main` |
