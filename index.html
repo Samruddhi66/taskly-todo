@@ -97,6 +97,26 @@
             <button class="ghost focus-done" id="focusDone" type="button">Save &amp; reset</button>
           </div>
 
+          <!-- Built-in study music (generated on the device, nothing to download) -->
+          <div class="music">
+            <div class="music-top">
+              <p class="music-title">Study music</p>
+              <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false">Play</button>
+            </div>
+
+            <div class="sounds" id="musicSounds" role="group" aria-label="Choose a sound">
+              <button class="chip" type="button" data-sound="lofi" aria-pressed="true">Lo-fi</button>
+              <button class="chip" type="button" data-sound="rain" aria-pressed="false">Rain</button>
+              <button class="chip" type="button" data-sound="waves" aria-pressed="false">Waves</button>
+              <button class="chip" type="button" data-sound="brown" aria-pressed="false">Deep focus</button>
+            </div>
+
+            <label class="volume-row" for="musicVolume">
+              <span class="volume-label">Volume</span>
+              <input class="volume" id="musicVolume" type="range" min="0" max="100" step="1" value="60" />
+            </label>
+          </div>
+
           <p class="history-title">Study history</p>
           <ul class="history-list" id="historyList"></ul>
           <p class="empty small" id="historyEmpty">
